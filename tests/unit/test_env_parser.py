@@ -31,7 +31,7 @@ def test_parse_quoted_values():
 
 
 def test_parse_value_with_comment():
-    content = "DATABASE_URL=localhost # comentário"
+    content = "DATABASE_URL=localhost # comment"
 
     result = EnvParser.parse_content(content)
 
@@ -47,7 +47,7 @@ def test_parse_hash_inside_quotes():
 
 
 def test_ignore_empty_lines_and_comments():
-    content = "\n# comentário\n\nDEBUG=true"
+    content = "\n# comment\n\nDEBUG=true"
 
     result = EnvParser.parse_content(content)
 
@@ -82,7 +82,7 @@ def test_preserve_duplicate_variables():
 
 
 def test_preserve_original_line_numbers():
-    content = "# comentário\n\nDEBUG=true\nAPI_KEY=123"
+    content = "# comment\n\nDEBUG=true\nAPI_KEY=123"
 
     result = EnvParser.parse_content(content)
 

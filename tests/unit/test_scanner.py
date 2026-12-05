@@ -67,8 +67,8 @@ def test_reject_nonexistent_directory(tmp_path):
 
 
 def test_reject_file_as_root(tmp_path):
-    root = tmp_path / "arquivo.txt"
-    root.write_text("conteudo", encoding="utf-8")
+    root = tmp_path / "file.txt"
+    root.write_text("content", encoding="utf-8")
 
     with pytest.raises(NotADirectoryError):
         Scanner().scan(root)

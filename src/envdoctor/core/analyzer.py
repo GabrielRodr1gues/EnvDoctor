@@ -7,7 +7,7 @@ from envdoctor.parsers.source_parser import EnvironmentReference
 
 @dataclass(frozen=True)
 class AnalysisResult:
-    """Armazena os resultados consolidados da análise."""
+    """Stores the consolidated analysis results."""
 
     comparison: ComparisonResult
     unused_variables: tuple[str, ...]
@@ -15,7 +15,7 @@ class AnalysisResult:
 
 
 class Analyzer:
-    """Coordena a análise das configurações e referências do projeto."""
+    """Coordinates analysis of the project's configuration and references."""
 
     @staticmethod
     def analyze(
@@ -23,7 +23,7 @@ class Analyzer:
         local_variables: list[EnvVariable],
         source_references: list[EnvironmentReference],
     ) -> AnalysisResult:
-        """Compara configurações e referências encontradas no código."""
+        """Compares configuration variables with references found in the source code."""
 
         comparison = Comparator.compare(
             reference_variables,

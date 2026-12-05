@@ -4,14 +4,14 @@ from dataclasses import dataclass
 
 @dataclass
 class EnvironmentReference:
-    """Representa uma refer~encia a uma variável de ambiente."""
+    """Represents a reference to an environment variable."""
 
     name: str
     line: int = 0
 
 
 class SourceParser:
-    """Analisa códigos Python em busca de referências a variáveis de ambiente"""
+    """Analyzes Python source code for references to environment variables."""
 
     def __init__(self):
         self.module_aliases = {"os"}
@@ -19,7 +19,7 @@ class SourceParser:
         self.environ_aliases = set()
 
     def parse_content(self, content: str) -> list[EnvironmentReference]:
-        """Identifica referências a variáveis de ambiente no código"""
+        """Identifies references to environment variables in source code."""
 
         tree = ast.parse(content)
 
@@ -40,7 +40,7 @@ class SourceParser:
         return references
 
     def _collect_imports(self, tree: ast.AST) -> None:
-        """Identifica aliases utilizados nas importações do módulo os."""
+        """Identifies aliases used in imports from the os module."""
 
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
@@ -59,7 +59,7 @@ class SourceParser:
                         self.environ_aliases.add(imported_name)
 
     def _extract_reference(self, node: ast.AST) -> str | None:
-        """Extrai o nome da variavel de uma expressao reconhecida."""
+        """Extracts the variable name from a recognized expression."""
 
         if isinstance(node, ast.Call):
             function = node.func
@@ -73,7 +73,7 @@ class SourceParser:
             ):
                 return self._get_string_argument(node)
 
-            # getenv("VARIABLE"), importado diretamente de os.
+            # getenv("VARIABLE"), imported directly from os.
             if isinstance(function, ast.Name) and function.id in self.getenv_aliases:
                 return self._get_string_argument(node)
 
@@ -85,7 +85,7 @@ class SourceParser:
             ):
                 return self._get_string_argument(node)
 
-        # os.environ["VARIABLE"] ou environ["VARIABLE"]
+        # os.environ["VARIABLE"] or environ["VARIABLE"]
         if isinstance(node, ast.Subscript):
             if self._is_environment_access(node.value):
                 if isinstance(node.slice, ast.Constant):
@@ -95,7 +95,7 @@ class SourceParser:
         return None
 
     def _is_environment_access(self, node: ast.AST) -> bool:
-        """Verifica se uma expressão representa acesso a os.environ."""
+        """Checks whether an expression represents access to os.environ."""
 
         if (
             isinstance(node, ast.Attribute)
@@ -112,7 +112,7 @@ class SourceParser:
 
     @staticmethod
     def _get_string_argument(node: ast.Call) -> str | None:
-        """Obtém o primeiro argumento quando ele é uma string literal."""
+        """Gets the first argument if it is a string literal."""
 
         if not node.args:
             return None

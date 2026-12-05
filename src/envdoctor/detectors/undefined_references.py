@@ -2,7 +2,7 @@ from envdoctor.models.finding import Finding, Severity
 
 
 class UndefinedReferencesDetector:
-    """Identifica referências a variáveis ausentes no arquivo de referência."""
+    """Identifies references to variables missing from the reference file."""
 
     RULE_ID = "ENV004"
 
@@ -10,7 +10,7 @@ class UndefinedReferencesDetector:
     def detect(
         undefined_references: tuple[str, ...],
     ) -> list[Finding]:
-        """Gera achados para cada variável não declarada."""
+        """Generates findings for each undeclared variable."""
 
         findings = []
 
@@ -20,8 +20,8 @@ class UndefinedReferencesDetector:
                     rule_id=UndefinedReferencesDetector.RULE_ID,
                     severity=Severity.WARNING,
                     message=(
-                        f"A variável {variable_name} é utilizada no código, "
-                        "mas não está declarada no arquivo de referência."
+                        f"Variable {variable_name} is used in the source code "
+                        "but is not declared in the reference file."
                     ),
                     file_path=".env.example",
                     variable_name=variable_name,

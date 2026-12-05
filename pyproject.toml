@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "envdoctor"
 version = "0.1.0"
-description = "Environment configuration auditor and security checker."
+description = "Environment configuration auditing and secret detection."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

@@ -5,7 +5,7 @@ from envdoctor.models.finding import Finding
 
 @dataclass(frozen=True)
 class ScanResult:
-    """Armazena o resultado completo de uma varredura"""
+    """Stores the complete result of a scan."""
 
     findings: tuple[Finding, ...] = field(default_factory=tuple)
     scanned_files: tuple[str, ...] = field(default_factory=tuple)
@@ -13,18 +13,18 @@ class ScanResult:
 
     @property
     def has_critical_findings(self) -> bool:
-        """Verifica se existem achados de severidade crítica."""
+        """Checks whether any critical findings exist."""
 
         return any(finding.severity == "Critical" for finding in self.findings)
 
     @property
     def has_errors(self) -> bool:
-        """Verifica se ocorreram erros durante a varredura."""
+        """Checks whether any errors occurred during the scan."""
 
         return bool(self.errors)
 
     @property
     def finding_count(self) -> int:
-        """Retorna a quantidade total de achados."""
+        """Returns the total number of findings."""
 
         return len(self.findings)

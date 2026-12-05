@@ -5,7 +5,7 @@ from pathlib import Path
 
 @dataclass(frozen=True)
 class ScanInventory:
-    """Arnazena os arquivos encontrados durante a varredura."""
+    """Stores the files found during the scan."""
 
     env_files: tuple[Path, ...]
     source_files: tuple[Path, ...]
@@ -14,7 +14,7 @@ class ScanInventory:
 
 
 class Scanner:
-    """Localiza arquivos de configuração e código-fonte em um projeto."""
+    """Locates configuration and source files in a project."""
 
     IGNORED_DIRECTORIES = {
         ".git",
@@ -48,7 +48,7 @@ class Scanner:
 
     def __init__(self, max_file_size: int = MAX_FILE_SIZE):
         if max_file_size <= 0:
-            raise ValueError("O limite de tamanho deve ser maior que zero.")
+            raise ValueError("The size limit must be greater than zero.")
 
         self.max_file_size = max_file_size
 
@@ -57,15 +57,15 @@ class Scanner:
         root: str | Path,
         include_env: bool = False,
     ) -> ScanInventory:
-        """Percorre o projeto e identifica arquivos que podem ser analisados."""
+        """Walks the project and identifies files that can be analyzed."""
 
         root_path = Path(root).expanduser()
 
         if not root_path.exists():
-            raise FileNotFoundError(f"Diretório não encontrado: {root_path}")
+            raise FileNotFoundError(f"Directory not found: {root_path}")
 
         if not root_path.is_dir():
-            raise NotADirectoryError(f"O caminho informado não é um diretório: {root_path}")
+            raise NotADirectoryError(f"The specified path is not a directory: {root_path}")
 
         root_path = Path(root).resolve()
 

@@ -3,13 +3,13 @@ from envdoctor.models.finding import Finding, Severity
 
 
 class EmptyVariablesDetector:
-    """Identifica variáveis de ambiente declaradas sem valor."""
+    """Identifies environment variables declared without a value."""
 
     RULE_ID = "ENV003"
 
     @staticmethod
     def detect(comparison: ComparisonResult) -> list[Finding]:
-        """Gera achados para cada variável vazia."""
+        """Generates findings for each empty variable."""
 
         findings = []
 
@@ -18,7 +18,7 @@ class EmptyVariablesDetector:
                 Finding(
                     rule_id=EmptyVariablesDetector.RULE_ID,
                     severity=Severity.WARNING,
-                    message=(f"A variável {variable_name} está definida, mas não possui um valor."),
+                    message=(f"Variable {variable_name} is defined but has no value."),
                     file_path=".env",
                     variable_name=variable_name,
                 )

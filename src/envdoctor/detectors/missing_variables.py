@@ -3,13 +3,13 @@ from envdoctor.models.finding import Finding, Severity
 
 
 class MissingVariablesDetector:
-    """Identifica variáveis necessárias que não foram configuradas."""
+    """Identifies required variables that have not been configured."""
 
     RULE_ID = "ENV001"
 
     @staticmethod
     def detect(comparison: ComparisonResult) -> list[Finding]:
-        """Gera achados para cada variável ausente."""
+        """Generates findings for each missing variable."""
 
         findings = []
 
@@ -18,7 +18,7 @@ class MissingVariablesDetector:
                 Finding(
                     rule_id=MissingVariablesDetector.RULE_ID,
                     severity=Severity.ERROR,
-                    message=(f"A variável {variable_name} está ausente na configuração local."),
+                    message=(f"Variable {variable_name} is missing from the local configuration."),
                     file_path=".env",
                     variable_name=variable_name,
                 )

@@ -5,7 +5,7 @@ from envdoctor.parsers.env_parser import EnvVariable
 
 
 class ExposedSecretsDetector:
-    """Identifica possíveis segredos expostos em arquivos de configuração."""
+    """Identifies potentially exposed secrets in configuration files."""
 
     RULE_ID = "SEC001"
 
@@ -38,7 +38,7 @@ class ExposedSecretsDetector:
         variables: list[EnvVariable],
         file_path: str = ".env",
     ) -> list[Finding]:
-        """Gera achados para possíveis segredos expostos."""
+        """Generates findings for potentially exposed secrets."""
 
         findings = []
 
@@ -58,7 +58,7 @@ class ExposedSecretsDetector:
                 Finding(
                     rule_id=cls.RULE_ID,
                     severity=Severity.CRITICAL,
-                    message=(f"A variável {variable.name} pode conter um segredo exposto."),
+                    message=(f"Variable {variable.name} may contain an exposed secret."),
                     file_path=file_path,
                     line=variable.line,
                     variable_name=variable.name,

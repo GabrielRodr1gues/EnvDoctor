@@ -5,7 +5,7 @@ from pathlib import Path
 
 @dataclass
 class EnvVariable:
-    """Representa uma variável encontrada em um arquivo .env."""
+    """Represents a variable found in a .env file."""
 
     name: str
     value: str = field(repr=False)
@@ -13,13 +13,13 @@ class EnvVariable:
 
 
 class EnvParser:
-    """Interpreta arquivos de configuração .env."""
+    """Parses .env configuration files."""
 
     VARIABLE_PATTERN = re.compile(r"^(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$")
 
     @staticmethod
     def _parse_value(raw_value: str) -> str | None:
-        """Interpreta o valor e identifica comentários e aspas inválidas."""
+        """Parses a value and identifies comments and invalid quotation marks."""
 
         value = raw_value.strip()
 
@@ -64,27 +64,27 @@ class EnvParser:
 
     @staticmethod
     def parse_content(content: str) -> list[EnvVariable]:
-        """Interpreta o conteúdo de um arquivo .env."""
+        """Parses the contents of a .env file."""
 
         variables = []
 
         for line_number, raw_line in enumerate(content.splitlines(), start=1):
             line = raw_line.strip()
 
-            # Ignora linhas vazias e comentários.
+            # Skip blank lines and comments.
             if not line or line.startswith("#"):
                 continue
 
             match = EnvParser.VARIABLE_PATTERN.match(line)
 
-            # Ignora linhas que não seguem o formato esperado.
+            # Skip lines that do not match the expected format.
             if not match:
                 continue
 
             name = match.group(1)
             value = EnvParser._parse_value(match.group(2))
 
-            # Ignora valores com aspas ou fechamento inválidos.
+            # Skip values with invalid quotes or closing delimiters.
             if value is None:
                 continue
 
@@ -94,7 +94,7 @@ class EnvParser:
 
     @staticmethod
     def parse_file(file_path: Path) -> list[EnvVariable]:
-        """Lê e interpreta um arquivo .env indicado explicitamente."""
+        """Reads and parses an explicitly specified .env file."""
 
         content = file_path.read_text(encoding="utf-8-sig")
 

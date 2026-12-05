@@ -3,13 +3,13 @@ from envdoctor.parsers.env_parser import EnvVariable
 
 
 class DuplicatesDetector:
-    """Identifica variáveis declaradas mais de uma vez."""
+    """Identifies variables declared more than once."""
 
     RULE_ID = "ENV002"
 
     @staticmethod
     def detect(variables: list[EnvVariable]) -> list[Finding]:
-        """Gera achados para variáveis duplicadas."""
+        """Generates findings for duplicate variables."""
 
         occurrences = {}
 
@@ -26,7 +26,7 @@ class DuplicatesDetector:
                 Finding(
                     rule_id=DuplicatesDetector.RULE_ID,
                     severity=Severity.WARNING,
-                    message=(f"A variável {variable_name} foi declarada {len(entries)} vezes."),
+                    message=(f"Variable {variable_name} was declared {len(entries)} times."),
                     line=entries[1].line,
                     variable_name=variable_name,
                 )

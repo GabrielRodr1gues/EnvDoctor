@@ -4,7 +4,7 @@ from envdoctor.models.finding import Finding, Severity
 
 
 class HardcodedSecretsDetector:
-    """Identifica possíveis credenciais escritas diretamente no código."""
+    """Identifies potential hard-coded credentials in source code."""
 
     RULE_ID = "SEC002"
 
@@ -41,7 +41,7 @@ class HardcodedSecretsDetector:
         source_content: str,
         file_path: str,
     ) -> list[Finding]:
-        """Gera achados para possíveis credenciais hardcoded."""
+        """Generates findings for potential hard-coded credentials."""
 
         findings = []
 
@@ -68,8 +68,8 @@ class HardcodedSecretsDetector:
                     rule_id=cls.RULE_ID,
                     severity=Severity.CRITICAL,
                     message=(
-                        f"A variável {variable_name} pode conter "
-                        "uma credencial escrita diretamente no código."
+                        f"Variable {variable_name} may contain "
+                        "a hard-coded credential in source code."
                     ),
                     file_path=file_path,
                     line=line_number,

@@ -5,7 +5,7 @@ from envdoctor.parsers.env_parser import EnvVariable
 
 @dataclass(frozen=True)
 class ComparisonResult:
-    """Armazena o resultado da comparação entre arquivos .env."""
+    """Stores the result of comparing .env files."""
 
     missing_variables: tuple[str, ...]
     present_variables: tuple[str, ...]
@@ -14,14 +14,14 @@ class ComparisonResult:
 
 
 class Comparator:
-    """Compara variáveis de ambiente entre arquivos de referência e locais"""
+    """Compares environment variables between reference and local files."""
 
     @staticmethod
     def compare(
         reference_variables: list[EnvVariable],
         local_variables: list[EnvVariable],
     ) -> ComparisonResult:
-        """Identifica variáveis ausentes, presentes, vazias e duplicadas."""
+        """Identifies missing, present, empty, and duplicate variables."""
 
         reference_names = {variable.name for variable in reference_variables}
 

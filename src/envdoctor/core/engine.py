@@ -14,7 +14,7 @@ from envdoctor.parsers.source_parser import SourceParser
 
 
 class Engine:
-    """Coordena a auditoria de configurações e códigos de um projeto."""
+    """Coordinates environment configuration auditing for a project."""
 
     def __init__(self, scanner: Scanner | None = None):
         self.scanner = scanner or Scanner()
@@ -24,7 +24,7 @@ class Engine:
         root: str | Path,
         include_env: bool = False,
     ) -> ScanResult:
-        """Executa a auditoria e consolida os resultados."""
+        """Runs the audit and consolidates the results."""
 
         inventory = self.scanner.scan(
             root,
@@ -138,7 +138,7 @@ class Engine:
             findings.extend(EmptyVariablesDetector.detect(comparison))
 
         for file_path in inventory.oversized_files:
-            errors.append(f"{file_path}: arquivo excede o limite de tamanho.")
+            errors.append(f"{file_path}: file exceeds the size limit.")
 
         return ScanResult(
             findings=tuple(findings),

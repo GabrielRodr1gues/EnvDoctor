@@ -181,7 +181,7 @@ def test_engine_records_oversized_files(tmp_path):
     engine = Engine()
     result = engine.run(tmp_path)
 
-    assert any("app.py: arquivo excede o limite de tamanho." in error for error in result.errors)
+    assert any("app.py: file exceeds the size limit." in error for error in result.errors)
 
 
 def test_engine_does_not_mix_variables_between_directories(tmp_path):

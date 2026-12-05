@@ -3,7 +3,7 @@ from enum import StrEnum
 
 
 class Severity(StrEnum):
-    """Define os níveis de severidade dos achados."""
+    """Defines finding severity levels."""
 
     CRITICAL = "Critical"
     ERROR = "Error"
@@ -13,7 +13,7 @@ class Severity(StrEnum):
 
 @dataclass(frozen=True)
 class Finding:
-    """Representa um achado identificado durante a análise."""
+    """Represents a finding identified during analysis."""
 
     rule_id: str
     severity: Severity

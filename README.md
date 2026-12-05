@@ -4,8 +4,8 @@
 Environment Configuration Auditor.
 
 EnvDoctor is a Python CLI tool designed to audit environment
-configuration files, detect missing variables and identify
-potential exposed secrets in software projects.
+configuration files, detect missing variables, and identify
+potentially exposed secrets in software projects.
 
 ## Status
 
